@@ -57,6 +57,10 @@ just docs       # HTML API docs under docs/
 
 Tests live next to the code they cover in `*.test.ak` files. See the property-testing conventions in the [contracts-library on-chain README](https://github.com/input-output-hk/contracts-library/blob/main/onchain/README.md#property-based-tests).
 
+## Changelog
+
+See [CHANGELOG.md](CHANGELOG.md).
+
 ## License
 
 [Apache-2.0](LICENSE)
