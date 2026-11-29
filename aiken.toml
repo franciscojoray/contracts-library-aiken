@@ -1,13 +1,13 @@
-name = "input-output-hk/contracts-library"
+name = "input-output-hk/contracts-library-aiken"
 version = "0.0.0"
 compiler = "v1.1.24"
 plutus = "v3"
 license = "Apache-2.0"
-description = "Standardized, reusable smart contracts for Cardano — on-chain validation layer."
+description = "Standardized, reusable on-chain validation logic for Cardano smart contracts."
 
 [repository]
 user = "input-output-hk"
-project = "contracts-library"
+project = "contracts-library-aiken"
 platform = "github"
 
 [[dependencies]]
