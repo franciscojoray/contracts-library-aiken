@@ -10,6 +10,11 @@ use contracts_library/settings/types.{SettingsDatum}
 
 /// Extract a SettingsDatum from the reference input that holds the settings
 /// NFT (identified by `settings_token_name` under `settings_policy`).
+///
+/// > [!WARNING]
+/// > The settings UTxO must be a **reference input** carrying the NFT; a
+/// > missing input **fails the transaction**. `current` is opaque `Data` — see
+/// > [`SettingsDatum`](./types.html#SettingsDatum).
 pub fn get_settings_datum(
   self: Transaction,
   settings_policy: PolicyId,

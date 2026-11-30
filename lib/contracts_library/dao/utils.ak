@@ -71,6 +71,11 @@ pub fn find_proposal_input(
 /// Read the DAO settings from the settings UTxO located by its NFT (the
 /// settings token name under the settings script's own policy), casting the
 /// settings contract's opaque `current` datum to `DaoSettings`.
+///
+/// > [!WARNING]
+/// > Casts the settings `current` value to
+/// > [`DaoSettings`](./types.html#DaoSettings); a value of another shape
+/// > **fails the transaction**.
 pub fn get_dao_settings(
   self: Transaction,
   settings_policy: PolicyId,

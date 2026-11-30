@@ -19,6 +19,11 @@ use cardano/certificate.{Certificate, RegisterCredential}
 ///
 /// The ledger only asks a script to approve certificates for its own
 /// credential, so there is no need to check whose credential it is.
+///
+/// > [!NOTE]
+/// > `RegisterCredential` carries a `Never` deposit, so a `Certificate` cannot
+/// > be built in a test. This handler is only reachable from a real
+/// > transaction (or a raw-`Data` cast).
 pub fn accept_registration(certificate: Certificate) -> Bool {
   when certificate is {
     RegisterCredential { .. } -> True

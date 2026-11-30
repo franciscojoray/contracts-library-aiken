@@ -53,6 +53,15 @@ pub fn params_valid(interval: Int, max_spend: Lovelace) -> Bool {
 ///
 /// `tx_spend` is the wallet's net lovelace outflow (`input - output` summed at
 /// the wallet credential).
+///
+/// > [!CAUTION]
+/// > Only NFT-bearing UTxOs count. With none on either side the net outflow is
+/// > zero and the period budget **passes vacuously** — it enforces nothing
+/// > while the transaction still validates.
+///
+/// > [!WARNING]
+/// > `wallet` must be a `Script` credential: the datum reads `expect`
+/// > `Script(_)` and fail otherwise.
 pub fn validate_withdraw(
   self: Transaction,
   wallet: Credential,

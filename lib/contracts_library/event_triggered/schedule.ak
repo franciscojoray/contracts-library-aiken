@@ -18,6 +18,10 @@ use cardano/assets.{AssetName, Assets, PolicyId, tokens}
 
 /// The certificate asset name for step `k`: exactly one byte, big-endian.
 /// `N <= 255` is a deployment invariant.
+///
+/// > [!WARNING]
+/// > `k` must satisfy `0 <= k <= 255`: a larger value does not fit in one byte
+/// > and `step_name` **halts** (the deployment invariant `N <= 255`).
 pub fn step_name(k: Int) -> AssetName {
   bytearray.from_int_big_endian(k, 1)
 }

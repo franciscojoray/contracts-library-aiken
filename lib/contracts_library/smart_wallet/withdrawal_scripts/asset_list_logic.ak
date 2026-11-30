@@ -21,6 +21,15 @@ use cardano/transaction.{Output, Transaction}
 /// Allow check: every asset class that moves must be authorised by `allowed`.
 /// A policy listed with an empty name list allows any of its names; a policy
 /// absent from the list allows none.
+///
+/// > [!CAUTION]
+/// > Only UTxOs carrying the NFT count as wallet funds. On UTxOs without the
+/// > NFT both sides are zero and the check **passes vacuously** — it enforces
+/// > nothing while the transaction still validates.
+///
+/// > [!WARNING]
+/// > `wallet` must be a `Script` credential: the check `expect`s `Script(_)`
+/// > and fails otherwise.
 pub fn only_allowed_assets_moved(
   self: Transaction,
   wallet: Credential,
@@ -35,6 +44,15 @@ pub fn only_allowed_assets_moved(
 /// Deny check: no asset class that moves may be listed in `denied`. A policy
 /// listed with an empty name list denies all of its names; otherwise only the
 /// listed names are denied.
+///
+/// > [!CAUTION]
+/// > Only UTxOs carrying the NFT count as wallet funds. On UTxOs without the
+/// > NFT both sides are zero and the check **passes vacuously** — it enforces
+/// > nothing while the transaction still validates.
+///
+/// > [!WARNING]
+/// > `wallet` must be a `Script` credential: the check `expect`s `Script(_)`
+/// > and fails otherwise.
 pub fn no_denied_assets_moved(
   self: Transaction,
   wallet: Credential,

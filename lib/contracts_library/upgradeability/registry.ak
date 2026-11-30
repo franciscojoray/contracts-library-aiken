@@ -31,6 +31,10 @@ pub type Registry =
 /// byte order. Fails on any other shape, on unsorted or duplicate keys, and on
 /// a value that is not 28 bytes long.
 ///
+/// > [!WARNING]
+/// > Decoding casts the raw `Data` with `expect`, so a malformed registry
+/// > **fails the transaction** rather than returning an empty map.
+///
 /// Requiring sorted keys makes decoding a single linear pass (no re-sorting on
 /// every spend), rules out ambiguous duplicate entries, and lets lookups stop
 /// early. Writers (governance, off-chain builders) must sort the map by key.
@@ -46,8 +50,9 @@ pub fn decode_registry(data: Data) -> Registry {
 /// `settings_policy` + `settings_token_name`, decoding its opaque `current`
 /// value.
 ///
-/// Fails (rejects the transaction) if no such settings UTxO is present as a
-/// reference input or if its `current` value is not registry-shaped.
+/// > [!WARNING]
+/// > Requires the settings UTxO as a **reference input**; a missing input or a
+/// > `current` value that is not registry-shaped **fails the transaction**.
 pub fn get_registry(
   self: Transaction,
   settings_policy: PolicyId,

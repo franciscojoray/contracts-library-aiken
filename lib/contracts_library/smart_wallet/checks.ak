@@ -309,6 +309,11 @@ pub fn validate_spend_continuation(
 /// identifying NFT, releasing whatever funds remain, and unregisters every
 /// delegated script (`spenders` and `depositors`) so their stake deposits are
 /// refunded.
+///
+/// > [!WARNING]
+/// > The UTxO at `own_ref` must sit at a **script** credential (the check
+/// > `expect`s `Script(_)`) and the wallet NFT must be burned exactly once;
+/// > otherwise the transaction **fails**.
 pub fn validate_close(
   admin: Credential,
   own_ref: OutputReference,
@@ -346,6 +351,10 @@ pub fn validate_close(
 /// `depositors` map, a deposit needs no approval. Any other output at the
 /// wallet's payment credential is rejected: without the NFT it could never be
 /// spent and would permanently lock funds.
+///
+/// > [!WARNING]
+/// > The spent UTxO at `own_ref` must sit at a **script** credential (the check
+/// > `expect`s `Script(_)`); otherwise the transaction **fails**.
 pub fn validate_deposit(
   out_ix: Int,
   own_ref: OutputReference,
@@ -436,6 +445,15 @@ fn value_contains(superset: Assets, subset: Assets) -> Bool {
 
 /// Aggregate value across `outputs` that sit at `credential` and carry the
 /// wallet's NFT. NFT-less outputs at the wallet address are not wallet funds.
+///
+/// > [!CAUTION]
+/// > Only NFT-bearing outputs count. With no NFT-bearing output the sum is
+/// > zero, so a caller can pass **vacuously** — the check enforces nothing
+/// > while the transaction still validates.
+///
+/// > [!WARNING]
+/// > `credential` must be a `Script` credential: the check `expect`s
+/// > `Script(_)` and fails otherwise.
 pub fn sum_at_credential(
   outputs: List<Output>,
   credential: Credential,

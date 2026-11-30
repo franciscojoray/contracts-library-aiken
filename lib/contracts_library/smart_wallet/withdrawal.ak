@@ -13,6 +13,11 @@
 //// rely on its own entry only, and accept `UnregisterCredential` when leaving
 //// (or when the same transaction re-registers it) — a script that refuses to
 //// unregister blocks `Close` and removal.
+////
+//// > [!WARNING]
+//// > The `own_*` helpers read the wallet UTxO at `wallet`: `wallet` must be a
+//// > **script** credential, and an NFT-bearing UTxO at `wallet` must be
+//// > present, or the helper **fails** the transaction.
 
 use aiken/collection/list
 use aiken/collection/pairs
