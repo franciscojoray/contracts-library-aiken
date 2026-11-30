@@ -23,9 +23,10 @@ use cardano/transaction.{Output, Transaction}
 /// absent from the list allows none.
 ///
 /// > [!CAUTION]
-/// > Only UTxOs carrying the NFT count as wallet funds. On UTxOs without the
-/// > NFT both sides are zero and the check **passes vacuously** — it enforces
-/// > nothing while the transaction still validates.
+/// > Only UTxOs at `wallet` carrying the `wallet_token_name` NFT count as
+/// > wallet funds. If `wallet` / `wallet_token_name` do not identify the wallet
+/// > being spent, nothing matches, both sides are zero and the check **passes
+/// > vacuously** — it enforces nothing while the transaction still validates.
 ///
 /// > [!WARNING]
 /// > `wallet` must be a `Script` credential: the check `expect`s `Script(_)`
@@ -46,9 +47,10 @@ pub fn only_allowed_assets_moved(
 /// listed names are denied.
 ///
 /// > [!CAUTION]
-/// > Only UTxOs carrying the NFT count as wallet funds. On UTxOs without the
-/// > NFT both sides are zero and the check **passes vacuously** — it enforces
-/// > nothing while the transaction still validates.
+/// > Only UTxOs at `wallet` carrying the `wallet_token_name` NFT count as
+/// > wallet funds. If `wallet` / `wallet_token_name` do not identify the wallet
+/// > being spent, nothing matches, both sides are zero and the check **passes
+/// > vacuously** — it enforces nothing while the transaction still validates.
 ///
 /// > [!WARNING]
 /// > `wallet` must be a `Script` credential: the check `expect`s `Script(_)`

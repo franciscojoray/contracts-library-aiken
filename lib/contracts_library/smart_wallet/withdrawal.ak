@@ -15,9 +15,12 @@
 //// unregister blocks `Close` and removal.
 ////
 //// > [!WARNING]
-//// > The `own_*` helpers read the wallet UTxO at `wallet`: `wallet` must be a
-//// > **script** credential, and an NFT-bearing UTxO at `wallet` must be
-//// > present, or the helper **fails** the transaction.
+//// > The `own_*` helpers read the NFT-bearing wallet UTxO at `wallet`, which
+//// > must be a **script** credential. The `*_data` / `*_data_in` readers (and
+//// > the `*_stateless_unchanged` checks built on them) **fail** the
+//// > transaction unless that UTxO is present on the side they read, with an
+//// > inline `WalletDatum` whose map lists `own_hash`. The `*_removed` checks
+//// > require the wallet input only; a missing output means "removed".
 
 use aiken/collection/list
 use aiken/collection/pairs

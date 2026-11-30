@@ -53,6 +53,10 @@ pub fn decode_registry(data: Data) -> Registry {
 /// > [!WARNING]
 /// > Requires the settings UTxO as a **reference input**; a missing input or a
 /// > `current` value that is not registry-shaped **fails the transaction**.
+///
+/// > [!CAUTION]
+/// > The settings UTxO is located by its NFT only; see
+/// > [`get_settings_datum`](../settings/utils.html#get_settings_datum).
 pub fn get_registry(
   self: Transaction,
   settings_policy: PolicyId,
@@ -74,8 +78,17 @@ pub fn lookup(registry: Registry, own_hash: ScriptHash) -> Option<ScriptHash> {
 /// Whether the delegate registered for `own_hash` runs in this transaction as a
 /// reward withdrawal (the withdraw-0 convention).
 ///
-/// Fails (rejects the transaction) if the registry can't be read or has no
-/// entry for `own_hash`; an unregistered validator has no delegate to admit it.
+/// > [!WARNING]
+/// > A missing settings reference input, a malformed registry, or **no entry
+/// > for `own_hash`** fails the transaction: it never returns `False` for an
+/// > unregistered validator, which has no delegate to admit it.
+///
+/// > [!CAUTION]
+/// > Only the **presence** of the delegate's withdrawal is checked. Safety
+/// > depends on the delegate validating every item mapped to it (see
+/// > `delegated_to` / `forwarded_by`). Never map a key to itself or to another
+/// > forwarder: that script's own withdrawal then satisfies the check and
+/// > nothing validates the forwarded uses.
 pub fn delegate_invoked(
   self: Transaction,
   settings_policy: PolicyId,
@@ -89,6 +102,10 @@ pub fn delegate_invoked(
 
 /// The script hash that owns the input referenced by `own_ref` — the immutable
 /// "own hash" a validator keys its registry entry by.
+///
+/// > [!WARNING]
+/// > `own_ref` must be an input at a **script** payment credential; otherwise
+/// > the transaction **fails**.
 pub fn own_script_hash(
   inputs: List<Input>,
   own_ref: OutputReference,

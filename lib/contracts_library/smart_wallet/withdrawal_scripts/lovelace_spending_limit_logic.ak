@@ -27,9 +27,10 @@ pub fn lovelace_delta_below_bound(
 /// wallet funds and are ignored.
 ///
 /// > [!CAUTION]
-/// > Only NFT-bearing UTxOs count. With none on either side the net outflow is
-/// > zero and the check **passes vacuously** — it enforces nothing while the
-/// > transaction still validates.
+/// > Only UTxOs at `wallet` carrying the `wallet_token_name` NFT count. If
+/// > `wallet` / `wallet_token_name` do not identify the wallet being spent,
+/// > nothing matches, the net outflow is zero and the check **passes
+/// > vacuously** — it enforces nothing while the transaction still validates.
 ///
 /// > [!WARNING]
 /// > `wallet` must be a `Script` credential: the check `expect`s `Script(_)`
